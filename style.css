@@ -1,1 +1,794 @@
 
+/* ==================================
+   GLOBAL
+================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --deep: #10051e;
+    --purple: #7624ad;
+    --violet: #a64bdf;
+    --lavender: #dfbdff;
+    --white: #fff5ff;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+
+    color: var(--white);
+    font-family: 'Poppins', sans-serif;
+
+    background:
+        radial-gradient(
+            ellipse at 20% 50%,
+            rgba(111, 34, 163, .3),
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 80% 20%,
+            rgba(153, 65, 214, .2),
+            transparent 40%
+        ),
+        linear-gradient(
+            135deg,
+            #10051e,
+            #210c39,
+            #10051e
+        );
+}
+
+/* ==================================
+   BACKGROUND GLOW
+================================== */
+
+.background-glow {
+    position: fixed;
+
+    width: 550px;
+    height: 550px;
+
+    border-radius: 50%;
+
+    background: rgba(147, 57, 207, .16);
+
+    filter: blur(100px);
+
+    top: 25%;
+    left: 30%;
+
+    animation: glowMove 8s ease-in-out infinite alternate;
+
+    pointer-events: none;
+    z-index: 0;
+}
+
+@keyframes glowMove {
+    from {
+        transform: translate(0, 0);
+    }
+
+    to {
+        transform: translate(100px, -70px);
+    }
+}
+
+/* ==================================
+   NAVIGATION
+================================== */
+
+.navbar {
+    position: relative;
+    z-index: 10;
+
+    width: 92%;
+    margin: 22px auto;
+
+    padding: 17px 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    border: 1px solid rgba(221, 178, 255, .22);
+    border-radius: 50px;
+
+    background: rgba(255,255,255,.06);
+
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+
+    box-shadow: 0 5px 30px rgba(0,0,0,.2);
+}
+
+.logo {
+    color: white;
+    text-decoration: none;
+
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+}
+
+.navbar nav {
+    display: flex;
+    gap: 35px;
+}
+
+.navbar nav a {
+    text-decoration: none;
+    color: #e4c9fa;
+
+    font-size: 12px;
+    transition: .3s;
+}
+
+.navbar nav a:hover {
+    color: white;
+    text-shadow: 0 0 15px #d18aff;
+}
+
+.nav-label {
+    font-size: 11px;
+    color: #d8b2f5;
+}
+
+/* ==================================
+   MAIN HERO LAYOUT
+================================== */
+
+.hero {
+    min-height: 78vh;
+
+    width: 92%;
+    max-width: 1450px;
+
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: 1.15fr .85fr;
+
+    align-items: center;
+
+    gap: 35px;
+
+    padding: 30px 0 55px;
+
+    position: relative;
+    z-index: 2;
+}
+
+/* ==================================
+   BOUQUET SECTION
+================================== */
+
+.bouquet-section {
+    position: relative;
+
+    min-height: 620px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.flower-aura {
+    position: absolute;
+
+    width: 420px;
+    height: 420px;
+
+    border-radius: 50%;
+
+    background: rgba(160, 65, 226, .3);
+
+    filter: blur(100px);
+
+    animation: auraPulse 5s ease-in-out infinite alternate;
+}
+
+@keyframes auraPulse {
+    to {
+        transform: scale(1.3);
+        opacity: .6;
+    }
+}
+
+.bouquet-frame {
+    position: relative;
+
+    width: 100%;
+    max-width: 650px;
+
+    height: 550px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    animation: bouquetFloat 6s ease-in-out infinite;
+
+    z-index: 2;
+}
+
+.bouquet-image {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    filter:
+        drop-shadow(0 20px 35px rgba(0,0,0,.4))
+        drop-shadow(0 0 25px rgba(165,80,255,.35));
+
+    animation: bouquetBloom 2s cubic-bezier(.16,1,.3,1) both;
+}
+
+@keyframes bouquetBloom {
+    from {
+        opacity: 0;
+        transform: scale(.65);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes bouquetFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-16px);
+    }
+}
+
+.flower-caption {
+    position: relative;
+    z-index: 3;
+
+    color: #dfb9ff;
+
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 21px;
+    font-style: italic;
+
+    letter-spacing: 2px;
+
+    margin-top: -10px;
+}
+
+.flower-caption span {
+    color: #c77aff;
+    margin: 0 10px;
+}
+
+/* ==================================
+   RIGHT CONTENT
+================================== */
+
+.content-section {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+
+    width: 100%;
+
+    position: relative;
+    z-index: 3;
+}
+
+/* ==================================
+   LIQUID GLASS CARD
+================================== */
+
+.glass-card,
+.message-card {
+
+    background: linear-gradient(
+        135deg,
+        rgba(255,255,255,.13),
+        rgba(143,70,193,.06)
+    );
+
+    border: 1px solid rgba(228,190,255,.3);
+
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+
+    box-shadow:
+        0 20px 60px rgba(0,0,0,.3),
+        inset 0 1px 2px rgba(255,255,255,.2),
+        0 0 35px rgba(164,78,227,.12);
+
+    border-radius: 30px;
+
+    position: relative;
+    overflow: hidden;
+}
+
+.glass-card {
+    padding: 45px 38px;
+
+    text-align: center;
+
+    animation: cardReveal 1.5s ease both;
+}
+
+@keyframes cardReveal {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.glass-card::before,
+.message-card::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        120deg,
+        transparent 25%,
+        rgba(255,255,255,.07) 45%,
+        transparent 65%
+    );
+
+    transform: translateX(-100%);
+
+    animation: glassShine 8s ease-in-out infinite;
+
+    pointer-events: none;
+}
+
+@keyframes glassShine {
+    0%, 60% {
+        transform: translateX(-100%);
+    }
+
+    85%, 100% {
+        transform: translateX(100%);
+    }
+}
+
+.top-flower {
+    font-size: 38px;
+    color: #e4baff;
+
+    margin-bottom: 12px;
+
+    animation: flowerSpin 10s linear infinite;
+}
+
+@keyframes flowerSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.eyebrow {
+    font-size: 10px;
+    letter-spacing: 4px;
+
+    color: #dfb9ff;
+
+    margin-bottom: 22px;
+}
+
+/* ==================================
+   MAIN TITLE
+================================== */
+
+h1 {
+    font-family: 'Cormorant Garamond', serif;
+
+    font-size: clamp(45px, 5vw, 68px);
+    line-height: 1.02;
+    font-weight: 400;
+
+    color: #fff5ff;
+
+    text-shadow: 0 0 25px rgba(194,122,255,.5);
+}
+
+h1 span {
+    color: #db9dff;
+}
+
+/* ==================================
+   DIVIDER AND INTRO
+================================== */
+
+.flower-divider {
+    color: #d99aff;
+
+    margin: 25px 0;
+
+    font-size: 14px;
+}
+
+.intro-text {
+    max-width: 370px;
+
+    margin: auto auto 28px;
+
+    font-size: 12px;
+    font-weight: 300;
+
+    line-height: 2.2;
+
+    color: #e1d2ec;
+}
+
+/* ==================================
+   SURPRISE BUTTON
+================================== */
+
+.surprise-button {
+    border: 1px solid rgba(231,194,255,.7);
+
+    border-radius: 50px;
+
+    padding: 15px 30px;
+
+    background: linear-gradient(
+        110deg,
+        #66229a,
+        #a34bd5,
+        #70249f
+    );
+
+    color: white;
+
+    font-family: inherit;
+    font-size: 12px;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 0 20px rgba(176,85,255,.4),
+        inset 0 1px 5px rgba(255,255,255,.3);
+
+    transition: .4s ease;
+}
+
+.surprise-button:hover {
+    transform: translateY(-5px) scale(1.04);
+
+    box-shadow:
+        0 0 40px rgba(184,110,255,.7);
+}
+
+.surprise-button span {
+    margin-left: 10px;
+}
+
+/* ==================================
+   MESSAGE CARD
+================================== */
+
+.message-card {
+    padding: 25px 30px;
+
+    text-align: center;
+
+    opacity: .95;
+
+    animation: cardReveal 2s ease both;
+}
+
+.envelope-icon {
+    font-size: 29px;
+    color: #e1b5ff;
+
+    margin-bottom: 10px;
+}
+
+.message-heading {
+    font-family: 'Cormorant Garamond', serif;
+
+    font-size: 25px;
+    font-style: italic;
+
+    color: #e9caff;
+
+    margin-bottom: 12px;
+}
+
+.message-text {
+    white-space: pre-line;
+
+    font-size: 11px;
+    line-height: 2;
+
+    color: #dfd0e9;
+}
+
+.message-text strong {
+    display: block;
+
+    margin-top: 10px;
+
+    color: #e5baff;
+    font-weight: 400;
+}
+
+.message-signature {
+    font-family: 'Cormorant Garamond', serif;
+
+    font-style: italic;
+    font-size: 20px;
+
+    color: #d9a5ff;
+
+    margin-top: 15px;
+}
+
+/* ==================================
+   FOOTER
+================================== */
+
+footer {
+    text-align: center;
+
+    padding: 20px;
+
+    color: #c7a2e5;
+
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+
+    position: relative;
+    z-index: 3;
+}
+
+footer span {
+    color: #e0a4ff;
+}
+
+/* ==================================
+   PETALS
+================================== */
+
+#petal-container,
+#particle-container,
+#butterfly-container,
+#heart-container {
+    position: fixed;
+    inset: 0;
+
+    overflow: hidden;
+    pointer-events: none;
+
+    z-index: 5;
+}
+
+.petal {
+    position: absolute;
+    top: -40px;
+
+    color: #e6c1ff;
+
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(0) rotate(0);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: .9;
+    }
+
+    100% {
+        transform: translateY(110vh) rotate(650deg);
+        opacity: 0;
+    }
+}
+
+/* ==================================
+   PARTICLES
+================================== */
+
+.particle {
+    position: absolute;
+
+    width: 4px;
+    height: 4px;
+
+    background: #edcaff;
+
+    border-radius: 50%;
+
+    box-shadow: 0 0 15px 3px #b76aff;
+
+    animation: particleGlow 5s ease-in-out infinite;
+}
+
+@keyframes particleGlow {
+    50% {
+        transform: translateY(-35px) scale(1.5);
+        opacity: 1;
+    }
+
+    0%, 100% {
+        opacity: .2;
+    }
+}
+
+/* ==================================
+   BUTTERFLIES
+================================== */
+
+.butterfly {
+    position: absolute;
+
+    font-size: 25px;
+
+    filter: drop-shadow(0 0 10px #c77aff);
+
+    animation: fly 15s ease-in-out infinite;
+}
+
+@keyframes fly {
+    0%, 100% {
+        transform: translate(0, 0) rotate(10deg);
+    }
+
+    25% {
+        transform: translate(80px, -50px) rotate(-15deg);
+    }
+
+    50% {
+        transform: translate(140px, 25px) rotate(15deg);
+    }
+
+    75% {
+        transform: translate(60px, 70px) rotate(-10deg);
+    }
+}
+
+/* ==================================
+   FLOATING HEARTS
+================================== */
+
+.floating-heart {
+    position: absolute;
+    bottom: -30px;
+
+    color: #e0a4ff;
+
+    animation: heartRise 6s linear forwards;
+}
+
+@keyframes heartRise {
+    to {
+        transform: translateY(-110vh) scale(1.5) rotate(30deg);
+        opacity: 0;
+    }
+}
+
+/* ==================================
+   MOBILE
+================================== */
+
+@media (max-width: 900px) {
+
+    .hero {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .bouquet-section {
+        min-height: 400px;
+    }
+
+    .bouquet-frame {
+        height: 400px;
+    }
+
+    .content-section {
+        max-width: 600px;
+        margin: auto;
+    }
+
+    .flower-caption {
+        margin-top: -5px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .navbar {
+        width: 94%;
+        padding: 15px;
+    }
+
+    .navbar nav {
+        gap: 12px;
+    }
+
+    .navbar nav a {
+        font-size: 10px;
+    }
+
+    .nav-label {
+        display: none;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .hero {
+        width: 92%;
+        padding-top: 10px;
+    }
+
+    .bouquet-section {
+        min-height: 300px;
+    }
+
+    .bouquet-frame {
+        height: 310px;
+    }
+
+    .flower-aura {
+        width: 250px;
+        height: 250px;
+    }
+
+    .flower-caption {
+        font-size: 17px;
+    }
+
+    .glass-card {
+        padding: 38px 20px;
+    }
+
+    h1 {
+        font-size: 48px;
+    }
+
+    .message-card {
+        padding: 22px 18px;
+    }
+}
+
+/* ==================================
+   REDUCED MOTION
+================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}
+
