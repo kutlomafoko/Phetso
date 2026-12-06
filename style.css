@@ -320,11 +320,12 @@ body {
 }
 
 .glass-card {
-    padding: 45px 38px;
+    width: 85%;
+    max-width: 480px;
+    margin: 0 auto;
 
+    padding: 40px 30px;
     text-align: center;
-
-    animation: cardReveal 1.5s ease both;
 }
 
 @keyframes cardReveal {
