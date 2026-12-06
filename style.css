@@ -822,4 +822,125 @@ footer span {
 
     transform: translateY(0);
 }
+/* ==================================
+   PHETSO GLOWING NAME
+================================== */
 
+.name-container {
+    position: relative;
+    display: inline-block;
+    margin-top: 15px;
+    padding: 15px 35px;
+}
+
+.phetso-name {
+    display: inline-block;
+
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(65px, 10vw, 95px);
+    font-weight: 600;
+    letter-spacing: 8px;
+
+    background: linear-gradient(
+        90deg,
+        #d9a5ff,
+        #a64dff,
+        #f0d5ff,
+        #9235e8
+    );
+
+    background-size: 300% auto;
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+
+    animation: purpleNameGlow 3s ease-in-out infinite,
+               purpleNameShine 6s linear infinite;
+}
+
+@keyframes purpleNameGlow {
+    0%, 100% {
+        filter: drop-shadow(0 0 8px #a64dff);
+    }
+
+    50% {
+        filter:
+            drop-shadow(0 0 15px #c77aff)
+            drop-shadow(0 0 35px #9235e8);
+    }
+}
+
+@keyframes purpleNameShine {
+    to {
+        background-position: 300% center;
+    }
+}
+
+/* ==================================
+   BUTTERFLIES AROUND HER NAME
+================================== */
+
+.name-butterfly {
+    position: absolute;
+    display: inline-block;
+
+    font-size: 27px;
+
+    filter: drop-shadow(0 0 10px #c77aff);
+
+    pointer-events: none;
+
+    z-index: 5;
+}
+
+.butterfly-one {
+    top: -5px;
+    left: 0;
+
+    animation: butterflyAroundOne 5s ease-in-out infinite;
+}
+
+.butterfly-two {
+    top: 15px;
+    right: -5px;
+
+    animation: butterflyAroundTwo 6s ease-in-out infinite;
+}
+
+.butterfly-three {
+    bottom: -12px;
+    left: 50%;
+
+    animation: butterflyAroundThree 7s ease-in-out infinite;
+}
+
+@keyframes butterflyAroundOne {
+    0%, 100% {
+        transform: translate(0, 0) rotate(-15deg);
+    }
+
+    50% {
+        transform: translate(25px, -25px) rotate(20deg);
+    }
+}
+
+@keyframes butterflyAroundTwo {
+    0%, 100% {
+        transform: translate(0, 0) rotate(15deg);
+    }
+
+    50% {
+        transform: translate(-30px, 25px) rotate(-20deg);
+    }
+}
+
+@keyframes butterflyAroundThree {
+    0%, 100% {
+        transform: translate(-50%, 0);
+    }
+
+    50% {
+        transform: translate(20px, -35px) rotate(20deg);
+    }
+}
